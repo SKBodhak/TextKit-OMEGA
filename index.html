@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TextKit OMEGA</title>
+    <link rel="icon" type="image/png" href="Icon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow"></div>
+<div class="glow glow2"></div>
+
+<div class="sys-ov" id="sysModalOv"></div>
+
+<div class="mod-ov" id="modOv">
+    <div class="mod-box">
+        <div class="mod-hd">
+            <span id="modTitle">Title</span>
+            <button class="mod-cls" id="modClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mod-bd" id="modBody"></div>
+    </div>
+</div>
+
+<div class="shell">
+
+    <header>
+        <button class="ham" id="hamBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+        <div class="logo">
+            <img src="Icon.png" alt="" class="header-icon" onerror="this.style.display='none'">
+            Text<span>Kit OMEGA</span>
+        </div>
+        <div class="hstats">
+            <div class="hs"><b id="hC">0</b> ch</div>
+            <div class="hs"><b id="hW">0</b> wd</div>
+        </div>
+    </header>
+
+    <div class="dov" id="dov"></div>
+
+    <nav class="drw" id="drw" aria-label="Menu">
+        <div class="drw-h">
+            <div class="drw-logo">
+                <img src="Icon.png" alt="Tk" class="drw-ico" onerror="this.outerHTML='<div class=\\'drw-ico\\'>Tk</div>'">
+                <div class="drw-txt">Text<span>Kit</span></div>
+            </div>
+            <div class="drw-ver" id="appVersionTxt">v1.0.0 — Master Build<br>Made in Kolkata 🧡</div>
+        </div>
+
+        <div class="drw-sec">
+            <div class="drw-st">App Navigation</div>
+            <button class="di" onclick="nav('style');cDrw();"><i class="fas fa-home"></i> Back to Tools</button>
+            <button class="di" onclick="nav('settings');cDrw();"><i class="fas fa-cog"></i> App Settings</button>
+        </div>
+
+        <div class="drw-div"></div>
+        
+        <div class="drw-sec">
+            <div class="drw-st">About & Legal</div>
+            <button class="di" id="btnDev"><i class="fas fa-user-astronaut"></i> Developer Profile</button>
+            <button class="di" id="btnTerms"><i class="fas fa-file-contract"></i> Terms of Use</button>
+            <button class="di" id="btnPrivacy"><i class="fas fa-shield-alt"></i> Privacy Policy</button>
+            <button class="di" id="btnAboutApp"><i class="fas fa-info-circle"></i> About App</button>
+        </div>
+    </nav>
+
+    <div class="main" id="mn">
+
+        <div class="pg" id="pg-settings">
+            <div class="tc">
+                <div class="slbl">App Preferences</div>
+                <div class="sr">
+                    <div class="sl">Auto-copy output<small>Automatically copy when generating</small></div>
+                    <button class="tgl" id="tAC" aria-label="Auto copy"></button>
+                </div>
+                <div class="sr">
+                    <div class="sl">Editor Font Size<small>Base size for textboxes</small></div>
+                    <div class="fsc">
+                        <button id="fsDec">-</button>
+                        <span id="fsV">12</span>
+                        <button id="fsInc">+</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tc">
+                <div class="slbl" style="display:flex; justify-content:space-between;">
+                    <span>Menu Customization</span>
+                </div>
+                <div class="sh" style="font-size:12px; color:var(--fg3); margin-bottom:10px;"><i class="fas fa-info-circle"></i> Rearrange or hide tools to customize your navigation bar.</div>
+                <div id="settingsCustList" style="margin-top:10px;"></div>
+            </div>
+            
+            <div class="tc" style="border-color: rgba(248, 113, 113, 0.2);">
+                <div class="slbl" style="color: var(--err);">Danger Zone</div>
+                <p style="font-size:12px; color:var(--fg3); margin-bottom:16px;">Resetting will permanently clear your custom preferences and tool order from Local Storage.</p>
+                <button class="tbn s" id="rstBtn" style="color:var(--err); border-color:rgba(248, 113, 113, 0.3); width: 100%;"><i class="fas fa-trash-alt"></i> Reset All Data</button>
+            </div>
+        </div>
+
+        <div class="pg" id="pg-text2img">
+            <div class="es">
+                <div class="ep" style="flex:2;">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Text to Render</div><div class="pbs"><button class="pbn" id="pasteT2I"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearT2I"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="t2iIn" placeholder="Enter text to convert to an image..." spellcheck="false">Shyam Kumar Bodhak</textarea>
+                </div>
+            </div>
+            <div class="tc">
+                <div class="slbl">Image Styling Controls</div>
+                <div class="tr" style="margin-bottom:16px;">
+                    <div class="tf" style="flex:2">
+                        <label>Google Font (Dynamic Typography)</label>
+                        <select class="ti" id="t2iFont"></select>
+                    </div>
+                </div>
+                <div class="tr">
+                    <div class="tf"><label>Background Color</label><input type="color" class="ti color" id="t2iBg" value="#e09840"></div>
+                    <div class="tf"><label>Text Color</label><input type="color" class="ti color" id="t2iFg" value="#0e0e0e"></div>
+                    <div class="tf"><label>Text Border Color</label><input type="color" class="ti color" id="t2iTbc" value="#ffffff"></div>
+                </div>
+                <div class="tr" style="margin-top:16px;">
+                    <div class="tf"><label>Font Size</label><input type="number" class="ti" id="t2iFs" value="40" min="10" max="200"></div>
+                    <div class="tf"><label>Stroke Width</label><input type="number" class="ti" id="t2iTbw" value="0" min="0" max="20"></div>
+                    <div class="tf"><label>Padding</label><input type="number" class="ti" id="t2iPd" value="30" min="0" max="150"></div>
+                </div>
+                <div class="tr" style="margin-top:16px; background: var(--bg-input); padding: 12px; border-radius: var(--rs); border: 1px solid var(--brd-s);">
+                    <label class="tck" style="margin:0;"><input type="checkbox" id="t2iTrans"> Transparent Background (PNG only)</label>
+                </div>
+            </div>
+            <div class="ep" style="margin-top:16px;">
+                <div class="pb"><div class="pl"><div class="dot"></div> Live Preview</div><div class="pbs"><button class="pbn" id="shImage"><i class="fas fa-share-alt"></i> Share</button> <button class="pbn" id="dlPng"><i class="fas fa-download"></i> PNG</button><button class="pbn" id="dlJpg"><i class="fas fa-download"></i> JPG</button></div></div>
+                <div class="t2i-canvas-wrap">
+                    <canvas id="t2iCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="pg" id="pg-spoiler">
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Visible Text (Warning)</div></div>
+                    <textarea class="eta" id="spoilVis" placeholder="e.g. Spoiler Alert! 🚨" style="min-height:80px; max-height:120px;">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Hidden Text (Spoiler)</div></div>
+                    <textarea class="eta" id="spoilHid" placeholder="Type the secret message here...">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Result</div><div class="pbs"><button class="pbn" id="cpSpoil"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shSpoil"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                    <div class="oa empty" id="spoilOut">Click Generate below</div>
+                </div>
+            </div>
+            <div class="tc" style="padding:0; overflow:hidden;">
+                <button class="btn-massive" id="goSpoil"><i class="fas fa-eye-slash"></i> Generate Spoiler</button>
+            </div>
+        </div>
+
+        <div class="pg active" id="pg-style">
+            <div class="ep" style="margin-bottom:20px">
+                <div class="pb">
+                    <div class="pl"><div class="dot"></div> Input Text</div>
+                    <div class="pbs"><button class="pbn" id="pasteSt"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearSt"><i class="fas fa-times"></i> Clear</button></div>
+                </div>
+                <textarea class="eta" id="stIn" placeholder="Type here to generate 200+ true Unicode styles..." spellcheck="false">Shyam Kumar Bodhak</textarea>
+            </div>
+            <div class="tc" style="display:flex; justify-content:space-between; padding:12px 18px; align-items:center;">
+                <div class="slbl" style="margin:0;">Unicode Fonts</div>
+                <div style="display:flex; gap:8px;">
+                    <button class="tbn" id="genSt" style="padding:8px 16px;font-size:12px"><i class="fas fa-sync"></i> Gen</button>
+                    <button class="tbn s" id="cpAllSt" style="padding:8px 16px;font-size:12px"><i class="fas fa-copy"></i> Copy All</button>
+                </div>
+            </div>
+            <div class="srs" id="stRes"></div>
+        </div>
+
+        <div class="pg" id="pg-blank">
+            <div class="ep" style="margin-bottom:20px;">
+                <div class="pb"><div class="pl"><div class="dot"></div> Output Box</div><div class="pbs"><button class="pbn" id="cpBlank"><i class="fas fa-copy"></i> Copy</button></div></div>
+                <div class="oa empty" style="min-height:150px; display:flex; align-items:center; justify-content:center; word-break:break-all;" id="blankOut">Click a generation button below</div>
+            </div>
+            <div class="tc">
+                <div class="slbl">Generator Settings</div>
+                <div class="tr" style="margin-bottom:16px;">
+                    <div class="tf" style="max-width:150px;"><label>Quantity</label><input type="number" class="ti" id="blankNum" value="1" min="1" max="10000"></div>
+                </div>
+                <div class="bg" id="blankG"></div>
+            </div>
+            <div class="sh" style="background:var(--inf-bg); color:var(--inf); padding:16px; border-radius:var(--rs); border:1px solid rgba(96, 165, 250, 0.2); font-size: 13px;"><i class="fas fa-info-circle"></i> Generate invisible characters for precise text formatting. Perfect for forcing clean line breaks in social media bios, visually aligning text, or sending empty messages in supported chat apps.</div>
+        </div>
+
+        <div class="pg" id="pg-analyze">
+            <div class="es">
+                <div class="ep" style="flex:2;">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Text to Analyze</div><div class="pbs"><button class="pbn" id="pasteAna"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearAna"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="anaIn" placeholder="Paste your text here to analyze..." spellcheck="false" style="border-bottom: 1px solid var(--brd-s); border-radius: 0;">Shyam Kumar Bodhak</textarea>
+                    <button class="btn-massive" id="goAna"><i class="fas fa-chart-bar"></i> Execute Analysis</button>
+                </div>
+            </div>
+            <div class="tc">
+                <div class="slbl">Real-Time Statistics</div>
+                <div class="stat-grd">
+                    <div class="stat-bx"><b id="s_ch">0</b><span>Chars</span></div>
+                    <div class="stat-bx"><b id="s_ch_ns">0</b><span>Chars (No Space)</span></div>
+                    <div class="stat-bx"><b id="s_wd">0</b><span>Words</span></div>
+                    <div class="stat-bx"><b id="s_ln">0</b><span>Lines</span></div>
+                    <div class="stat-bx"><b id="s_pa">0</b><span>Paragraphs</span></div>
+                    <div class="stat-bx"><b id="s_by">0 B</b><span>Byte Size</span></div>
+                    <div class="stat-bx"><b id="s_rt">0m 0s</b><span>Reading Time</span></div>
+                    <div class="stat-bx"><b id="s_st">0m 0s</b><span>Speaking Time</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pg" id="pg-encode">
+            <div class="tc">
+                <div class="slbl">Encoding Algorithm</div>
+                <select class="ti" id="encAlgo">
+                    <option value="base64">Base64</option>
+                    <option value="url">URL Encoding</option>
+                    <option value="html">HTML Entities</option>
+                    <option value="binary">Binary</option>
+                    <option value="hex">Hexadecimal</option>
+                    <option value="octal">Octal</option>
+                    <option value="rot13">ROT13</option>
+                </select>
+            </div>
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl">Plain Text</div><div class="pbs"><button class="pbn" id="pastePlain"><i class="fas fa-paste"></i></button><button class="pbn" id="cpPlain"><i class="fas fa-copy"></i></button><button class="pbn" id="clrPlain"><i class="fas fa-times"></i></button></div></div>
+                    <textarea class="eta" id="encPlain" placeholder="Enter text to encode here...">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ec-controls">
+                    <button class="tbn" id="btnEncode">Encode <i class="fas fa-arrow-down ec-dwn"></i><i class="fas fa-arrow-right ec-rgt"></i></button>
+                    <button class="tbn s" id="btnDecode"><i class="fas fa-arrow-up ec-dwn"></i><i class="fas fa-arrow-left ec-rgt"></i> Decode</button>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl">Encoded Data</div><div class="pbs"><button class="pbn" id="pasteCipher"><i class="fas fa-paste"></i></button><button class="pbn" id="cpCipher"><i class="fas fa-copy"></i></button><button class="pbn" id="clrCipher"><i class="fas fa-times"></i></button></div></div>
+                    <textarea class="eta" id="encCipher" placeholder="Enter encoded data to decode here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="pg" id="pg-json">
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Raw JSON / Text</div><div class="pbs"><button class="pbn" id="pasteJson"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearJson"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="jsonIn" placeholder='Paste JSON string here (e.g. {"name":"John"})...' spellcheck="false">{"name": "Shyam Kumar Bodhak", "role": "Developer", "project": "TextKit OMEGA"}</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Processed JSON</div><div class="pbs"><button class="pbn" id="cpJson"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shJson"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                    <div class="oa empty" id="jsonOut" style="white-space:pre;">Click an action below</div>
+                </div>
+            </div>
+            <div class="slbl">JSON Operations</div>
+            <div class="bg" id="jsonG"></div>
+        </div>
+
+        <div class="pg" id="pg-decorate">
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Input Text</div><div class="pbs"><button class="pbn" id="pasteDec"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearDec"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="decIn" placeholder="Enter text to decorate..." spellcheck="false">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Decorated</div><div class="pbs"><button class="pbn" id="cpDec"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shDec"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                    <div class="oa empty" id="decOut">Click a decorator below</div>
+                </div>
+            </div>
+            <div class="slbl">200+ Text Decorators & ASCII Borders</div>
+            <div class="bg" id="decG"></div>
+        </div>
+
+        <div class="pg" id="pg-case">
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Input</div><div class="pbs"><button class="pbn" id="pasteCase"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearCase"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="caseIn" placeholder="Type or paste your text here..." spellcheck="false">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Output</div><div class="pbs"><button class="pbn" id="cpC"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shC"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                    <div class="oa empty" id="caseOut">Click a conversion button below</div>
+                </div>
+            </div>
+            <div class="slbl">Case Conversions</div>
+            <div class="bg" id="caseG"></div>
+        </div>
+
+        <div class="pg" id="pg-findreplace">
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Text</div><div class="pbs"><button class="pbn" id="pasteFind"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearFind"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="findIn" placeholder="Paste your text here to search..." spellcheck="false">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Result</div><div class="pbs"><button class="pbn" id="cpFind"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shFind"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                    <div class="oa empty" id="findOut">Results will appear here</div>
+                </div>
+            </div>
+            <div class="tc">
+                <div class="slbl">Find & Replace Controls</div>
+                <div class="tr">
+                    <div class="tf" style="flex:2; min-width:120px;"><label>Find What</label><input type="text" class="ti" id="findStr" placeholder="Word or phrase..."></div>
+                    <div class="tf" style="flex:2; min-width:120px;"><label>Replace With</label><input type="text" class="ti" id="repStr" placeholder="Replacement..."></div>
+                </div>
+                <div class="tr" style="margin-top:10px; display:flex; justify-content:space-between; width:100%; align-items:center;">
+                    <div style="display:flex; gap:10px;">
+                        <label class="tck"><input type="checkbox" id="fMatchCase"> Match Case</label>
+                        <label class="tck"><input type="checkbox" id="fRegex"> Use Regex</label>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="tbn s" id="goFindSingle"><i class="fas fa-exchange-alt"></i> Replace</button>
+                        <button class="tbn" id="goFind"><i class="fas fa-exchange-alt"></i> Replace All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pg" id="pg-repeat">
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Text</div><div class="pbs"><button class="pbn" id="pasteRep"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearRep"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="repIn" placeholder="Enter text to repeat..." spellcheck="false">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Result</div><div class="pbs"><button class="pbn" id="cpR"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shR"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                    <div class="oa empty" id="repOut">Click Generate</div>
+                </div>
+            </div>
+            <div class="tc">
+                <div class="slbl">Repeat Settings</div>
+                <div class="tr">
+                    <div class="tf" style="max-width:85px"><label>Times</label><input type="number" class="ti" id="rT" value="5" min="1" max="100000"></div>
+                    <div class="tf" style="max-width:120px">
+                        <label>Separator</label>
+                        <select class="ti" id="rS">
+                            <option value="newline">New Line</option>
+                            <option value=" ">Space</option>
+                            <option value="">None</option>
+                            <option value="custom">Custom...</option>
+                        </select>
+                    </div>
+                    <div class="tf" id="rSCustomWrap" style="display:none; max-width:80px;">
+                        <label>Custom Sep</label>
+                        <input type="text" class="ti" id="rSCustom" value="-">
+                    </div>
+                </div>
+                <div class="tr" style="margin-top:8px; align-items:center;">
+                    <div class="tf"><label>Prefix (per item)</label><input type="text" class="ti" id="rPre" placeholder="e.g. ["></div>
+                    <div class="tf"><label>Suffix (per item)</label><input type="text" class="ti" id="rSuf" placeholder="e.g. ]"></div>
+                    <label class="tck" style="padding-top:14px;"><input type="checkbox" id="rN"> Numbered</label>
+                    <button class="tbn" id="goRep" style="margin-left:auto; padding: 10px 20px;"><i class="fas fa-redo"></i> Generate</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pg" id="pg-cleaner">
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Input</div><div class="pbs"><button class="pbn" id="pasteCl"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearCl"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="clIn" placeholder="Paste messy text here..." spellcheck="false">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Cleaned</div><div class="pbs"><button class="pbn" id="cpCl"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shCl"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                    <div class="oa empty" id="clOut">Click a cleaning option below</div>
+                </div>
+            </div>
+            <div class="slbl">Cleaning Options</div>
+            <div class="bg" id="clG"></div>
+        </div>
+
+        <div class="pg" id="pg-utils">
+            <div class="es">
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Text Input</div><div class="pbs"><button class="pbn" id="pasteUt"><i class="fas fa-paste"></i> Paste</button><button class="pbn" id="clearUt"><i class="fas fa-times"></i> Clear</button></div></div>
+                    <textarea class="eta" id="utilIn" placeholder="Enter text, list, or string to manipulate..." spellcheck="false">Shyam Kumar Bodhak</textarea>
+                </div>
+                <div class="ep">
+                    <div class="pb"><div class="pl"><div class="dot"></div> Processed Output</div><div class="pbs"><button class="pbn" id="cpUt"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shUt"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                    <div class="oa empty" id="utilOut">Click an action below</div>
+                </div>
+            </div>
+            <div class="slbl">List Modifiers & Extractors</div>
+            <div class="bg" id="utilG"></div>
+        </div>
+
+        <div class="pg" id="pg-password">
+            <div class="es">
+                <div class="ep" style="background: rgba(30, 30, 35, 0.6); border-color: var(--acc-s);">
+                    <div class="pb" style="border-bottom-color: var(--acc-s);"><div class="pl"><div class="dot"></div> Password Box</div><div class="pbs"><button class="pbn" id="cpPass"><i class="fas fa-copy"></i> Copy</button></div></div>
+                    <div style="padding: 16px;">
+                        <input type="text" class="ti" id="passIn" placeholder="Type a custom password to check strength..." style="font-size: 20px; text-align: center; letter-spacing: 2px; padding: 16px; background: rgba(0,0,0,0.4);">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <div style="height: 6px; background: var(--bg-input); border-radius: 3px; overflow: hidden; margin-top: 5px; border: 1px solid var(--brd-s);">
+                            <div id="passStrengthBar" style="height: 100%; width: 0%; background: var(--brd-s); transition: width 0.4s ease, background 0.4s ease;"></div>
+                        </div>
+                        <div id="passStrengthText" style="text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 8px; font-weight: 700; color: var(--fg3);">Strength: ---</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tc">
+                <div class="slbl">Password Generator Controls</div>
+                <div class="tr" style="margin-bottom: 20px;">
+                    <div class="tf" style="max-width: 140px;">
+                        <label>Length</label>
+                        <input type="number" class="ti" id="passLen" value="16" min="4" max="256" style="font-size: 18px; font-weight: bold; text-align: center; color: var(--acc-l);">
+                    </div>
+                </div>
+                <div class="tr" style="margin-bottom: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; background: var(--bg-input); padding: 16px; border-radius: var(--rs); border: 1px solid var(--brd-s);">
+                    <label class="tck" style="margin:0;"><input type="checkbox" id="chkUpper" checked> ABC (Upper)</label>
+                    <label class="tck" style="margin:0;"><input type="checkbox" id="chkLower" checked> abc (Lower)</label>
+                    <label class="tck" style="margin:0;"><input type="checkbox" id="chkNum" checked> 123 (Numbers)</label>
+                    <label class="tck" style="margin:0;"><input type="checkbox" id="chkSym" checked> !@# (Symbols)</label>
+                </div>
+                <button class="btn-massive" id="goPass"><i class="fas fa-key"></i> Generate Password</button>
+            </div>
+        </div>
+
+        <div class="pg" id="pg-idgen">
+            <div class="tc" style="background: rgba(30,30,35,0.4);">
+                <div class="slbl">ID Type</div>
+                <select class="ti" id="idGenType" style="font-size: 16px; padding: 14px;">
+                    <option value="uuid4">UUID v4 (Random)</option>
+                    <option value="uuid7">UUID v7 (Time-ordered)</option>
+                    <option value="ulid">ULID (Sortable)</option>
+                    <option value="nanoid">Nano ID</option>
+                    <option value="mac">MAC Address</option>
+                </select>
+                
+                <div class="slbl" style="margin-top: 20px;">Quantity (1-1000)</div>
+                <input type="number" class="ti" id="idGenQty" value="1" min="1" max="1000" style="font-size: 16px; padding: 14px;">
+                
+                <div class="slbl" style="margin-top: 20px;">Options</div>
+                <label class="tck"><input type="checkbox" id="idGenUpper"> UPPERCASE output</label>
+                
+                <div style="display:flex; flex-direction:column; gap:12px; margin-top:24px;">
+                    <button class="tbn" id="btnGenId" style="background: linear-gradient(135deg, #4b1b2a, #30101b); color:#fff; border-radius: 8px; font-size: 14px; padding: 16px;">Generate</button>
+                    <button class="tbn s" id="btnClearId" style="background: #666; color:#fff; border:none; border-radius: 8px; font-size: 14px; padding: 16px;">Clear All</button>
+                    <button class="tbn" id="btnCopyId" style="background: linear-gradient(135deg, #1d6e35, #144f25); color:#fff; border-radius: 8px; font-size: 14px; padding: 16px;">Copy Result</button>
+                </div>
+                
+                <div class="slbl" style="margin-top: 24px;">Generated IDs:</div>
+                <textarea class="eta" id="idGenOut" placeholder="Generated IDs will appear here..." style="min-height:160px; font-size:16px; font-family: monospace; background: rgba(0,0,0,0.5);" readonly></textarea>
+            </div>
+            
+            <div class="tc" style="background: rgba(30,30,35,0.4); border-color: var(--acc-s);">
+                <div class="slbl" style="font-size:16px; color:var(--acc); text-transform:none; letter-spacing: 0.5px;">Decode / Inspect UUID or ULID</div>
+                <p style="font-size: 11px; color: var(--fg3); margin-bottom: 12px;">Paste one or multiple IDs (one per line) to decode them all at once.</p>
+                <textarea class="ti" id="idDecodeIn" placeholder="Paste ID(s) here..." style="min-height: 80px; font-size: 14px; resize: vertical; padding: 14px; background: rgba(0,0,0,0.6);"></textarea>
+                <button class="tbn" id="btnDecodeId" style="margin-top:14px; width:100%; background: #1a3c34; color:#fff; border-radius: 8px; padding: 14px;">Decode Multiple</button>
+                <div id="idDecodeOut" style="margin-top:16px; width:100%; border-radius: var(--rx); min-height: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="pg" id="pg-lorem">
+            <div class="ep" style="margin-bottom:10px;">
+                <div class="pb"><div class="pl"><div class="dot"></div> Generated Lorem Ipsum</div><div class="pbs"><button class="pbn" id="cpLor"><i class="fas fa-copy"></i> Copy</button><button class="pbn" id="shLor"><i class="fas fa-share-alt"></i> Share</button></div></div>
+                <div class="oa empty" style="min-height:200px;" id="loremOut">Click Generate</div>
+            </div>
+            <div class="tc">
+                <div class="slbl">Generator Settings</div>
+                <div class="tr">
+                    <div class="tf" style="max-width:100px;"><label>Amount</label><input type="number" class="ti" id="loremNum" value="3" min="1" max="100"></div>
+                    <div class="tf" style="max-width:150px;"><label>Type</label><select class="ti" id="loremType"><option value="paragraphs">Paragraphs</option><option value="sentences">Sentences</option><option value="words">Words</option></select></div>
+                    <button class="tbn" id="goLorem"><i class="fas fa-paragraph"></i> Generate</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <bnav id="bnavCore"></bnav>
+</div>
+
+<div class="tb" id="tB"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
